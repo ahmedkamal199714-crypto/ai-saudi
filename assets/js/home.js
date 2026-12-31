@@ -55,11 +55,16 @@
     document.getElementById("featured-section").classList.toggle("hidden", featRows.length === 0);
     featuredGrid.innerHTML = featRows.map(projectCard).join("");
 
+    const isEmpty = all.total === 0;
     document.getElementById("latest-grid").innerHTML = latest.rows.slice(0, 6).map(projectCard).join("")
-      || `<div class="empty"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
+      || `<div class="empty" style="grid-column:1/-1"><b>${t("empty_directory")}</b><span>${t("empty_directory_hint")}</span>
+            <a class="btn" href="submit.html" style="margin-top:16px">${t("add_project")}</a></div>`;
 
     document.getElementById("popular-grid").innerHTML = popular.rows.slice(0, 6).map(projectCard).join("")
-      || `<div class="empty"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
+      || `<div class="empty" style="grid-column:1/-1"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
+    document.getElementById("popular-section").classList.toggle("hidden", isEmpty);
+    document.getElementById("categories").classList.toggle("hidden", isEmpty);
+    document.getElementById("city-row").parentElement.parentElement.classList.toggle("hidden", isEmpty);
 
     // cities
     const cityCounts = {};
