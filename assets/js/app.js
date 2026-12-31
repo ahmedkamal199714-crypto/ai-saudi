@@ -96,8 +96,7 @@
       ["submit.html", "nav_add", "add"]
     ];
     const navHtml = nav.map(([href, key, id]) =>
-      `<a href="${href}" class="${active === id ? "active" : ""}">${t(key)}</a>`).join("") +
-      (admin ? `<a href="admin.html" class="${active === "admin" ? "active" : ""}">${t("nav_admin")}</a>` : "");
+      `<a href="${href}" class="${active === id ? "active" : ""}">${t(key)}</a>`).join("");
 
     const userArea = u
       ? `<div class="menu">
@@ -108,7 +107,6 @@
            <div class="menu-pop hidden" id="user-menu">
              <a href="dashboard.html">${t("nav_dashboard")}</a>
              <a href="submit.html">${t("add_project")}</a>
-             ${admin ? `<a href="admin.html">${t("nav_admin")}</a>` : ""}
              <button id="logout-btn">${t("logout")}</button>
            </div>
          </div>`
