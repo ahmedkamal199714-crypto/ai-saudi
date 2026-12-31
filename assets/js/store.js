@@ -199,7 +199,7 @@
     /* ------------------------------------------------------------ data */
     async listProjects(opts) {
       opts = opts || {};
-      const all = await this._allProjects();
+      const all = await this._allProjects(opts);
       let rows = all;
       if (opts.status && opts.status !== "all") rows = rows.filter((p) => p.status === opts.status);
       if (opts.ownerId) rows = rows.filter((p) => p.ownerId === opts.ownerId);
@@ -223,11 +223,22 @@
       return { rows, total };
     },
 
-    async _allProjects() {
+    async _allProjects(opts) {
+      opts = opts || {};
       if (DEMO) return demoDb().projects.slice();
       await initFirebase();
       const { F, db } = fb;
-      const snap = await F.getDocs(F.query(F.collection(db, "projects"), F.orderBy("createdAt", "desc"), F.limit(600)));
+      // Firestore can only answer a query it can prove against the rules:
+      // visitors query approved projects, owners query their own, admins query everything.
+      let q;
+      if (this.isAdmin()) {
+        q = F.query(F.collection(db, "projects"), F.limit(600));
+      } else if (opts.ownerId) {
+        q = F.query(F.collection(db, "projects"), F.where("ownerId", "==", opts.ownerId), F.limit(600));
+      } else {
+        q = F.query(F.collection(db, "projects"), F.where("status", "==", "approved"), F.limit(600));
+      }
+      const snap = await F.getDocs(q);
       return snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
     },
 
@@ -341,7 +352,7 @@
 
     /* aggregates */
     async stats() {
-      const all = await this._allProjects();
+      const all = await this._allProjects(opts);
       const users = DEMO ? demoDb().users : await this.listUsers().catch(() => []);
       const approved = all.filter((p) => p.status === "approved");
       return {
