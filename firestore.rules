@@ -57,6 +57,28 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Ads: everyone sees active ads, only admins manage them
+    match /ads/{adId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Featured requests: a signed-in owner asks, an admin decides (no payment)
+    match /featuredRequests/{reqId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == myUid());
+      allow create: if signedIn()
+                    && request.resource.data.userId == myUid()
+                    && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin action log: admins write and read, nobody edits history
+    match /adminLog/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+
     // Site settings + taxonomy: public read, admin write
     match /settings/{docId} {
       allow read: if true;

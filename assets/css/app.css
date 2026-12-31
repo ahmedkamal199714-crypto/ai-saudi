@@ -11,6 +11,7 @@
   --bg:#F7F6F2;
   --surface:#FFFFFF;
   --green:#0C6B4F;
+  --deep:#06392B;
   --green-2:#0A5B43;
   --green-soft:#EAF2EE;
   --danger:#A5342A;
@@ -97,14 +98,31 @@ p{margin:0}
 .btn.block{width:100%}
 
 /* ---------- hero ---------- */
-.hero{background:#FBFBF8;border-bottom:1px solid var(--line)}
+.hero{background:var(--deep,#06392B);border-bottom:1px solid var(--line);color:#fff}
 .hero-in{padding:64px 0 56px;display:grid;gap:24px}
-.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--green);font-size:14px;padding:8px 16px;border-radius:8px;width:fit-content}
-.hero h1{max-width:22ch}
-.hero .lead{font-size:18px;color:var(--muted);max-width:58ch}
-.searchbar{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow);max-width:680px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#D8EDE4;font-size:14px;padding:8px 16px;border-radius:8px;width:fit-content}
+.hero h1{max-width:22ch;color:#fff}
+.hero .lead{font-size:18px;color:rgba(233,244,239,.85);max-width:58ch}
+.searchbar{display:flex;gap:8px;background:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px;box-shadow:var(--shadow);max-width:680px}
 .searchbar input{flex:1;border:0;outline:0;font-size:16px;padding:8px 12px;background:transparent;font-family:inherit;color:var(--ink)}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* The single motion in the design: the hero heading rises once on load. */
+@keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-motion{animation:hero-rise .7s ease-out both}
+@media (prefers-reduced-motion:reduce){.hero-motion{animation:none}}
+
+/* ---------- ads ---------- */
+.ad{border:1px solid var(--green);background:var(--green-soft);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.ad .tag{background:var(--green);color:#fff;font-size:12px;border-radius:6px;padding:3px 8px}
+.ad h3{font-size:16px;margin:0 0 4px}
+.ad p{font-size:14px;color:var(--ink-2);margin:0}
+.ad a{font-size:14px;color:var(--green);font-weight:500}
+
+/* ---------- services list ---------- */
+.services{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.services li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.services li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--green);margin-top:9px;flex:none}
 
 /* ---------- sections ---------- */
 .section{padding:56px 0}

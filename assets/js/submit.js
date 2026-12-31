@@ -58,6 +58,7 @@
     document.getElementById("p-url").value = p.url || "";
     document.getElementById("p-tagline").value = p.tagline || "";
     document.getElementById("p-desc").value = p.desc || "";
+    document.getElementById("p-services").value = p.services || "";
     document.getElementById("p-type").value = p.type || "";
     document.getElementById("p-city").value = p.city || "";
     document.getElementById("p-year").value = p.year || "";
@@ -149,6 +150,7 @@
       url: url.value.trim(),
       tagline: tagline.value.trim(),
       desc: desc.value.trim(),
+      services: document.getElementById("p-services").value.trim(),
       type: document.getElementById("p-type").value,
       city: document.getElementById("p-city").value,
       year: document.getElementById("p-year").value,

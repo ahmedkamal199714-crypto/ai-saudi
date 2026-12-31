@@ -67,9 +67,9 @@
               <h2 style="margin-bottom:12px">${t("f_images")}</h2>
               <div class="gallery">${p.images.map((src) => `<img src="${esc(src)}" alt="">`).join("")}</div>
             </div>` : ""}
-            ${(p.services && p.services.length) ? `<div>
+            ${(p.services && String(p.services).trim()) ? `<div>
               <h2 style="margin-bottom:12px">${t("services")}</h2>
-              <ul style="margin:0;padding-inline-start:20px;color:var(--ink-2)">${p.services.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+              <ul class="services">${String(p.services).split(/\n+/).map((s) => s.trim()).filter(Boolean).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
             </div>` : ""}
             ${links ? `<div><h2 style="margin-bottom:12px">${t("social")}</h2><div class="row wrap" style="gap:8px">${links}</div></div>` : ""}
           </div>

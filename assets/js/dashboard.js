@@ -18,7 +18,11 @@
     if (!u) { gate.classList.remove("hidden"); host.innerHTML = ""; return; }
     gate.classList.add("hidden");
 
-    const res = await window.Store.listProjects({ ownerId: u.uid, status: "all", sort: "newest" });
+    const [res, reqs] = await Promise.all([
+      window.Store.listProjects({ ownerId: u.uid, status: "all", sort: "newest" }),
+      window.Store.listFeaturedRequests(true).catch(() => [])
+    ]);
+    const reqFor = (pid) => reqs.filter((r) => String(r.projectId) === String(pid)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
     if (!res.rows.length) {
       host.innerHTML = `<div class="empty"><b>${t("empty_mine")}</b><a class="btn" href="submit.html" style="margin-top:14px">${t("add_project")}</a></div>`;
       return;
@@ -49,6 +53,12 @@
               <td>
                 <div class="actions">
                   <a class="btn ghost sm" href="submit.html?id=${encodeURIComponent(p.id)}">${t("edit")}</a>
+                  ${p.status === "approved" ? (() => {
+                    const r = reqFor(p.id);
+                    if (p.featured) return `<span class="chip green">${t("featured_done")}</span>`;
+                    if (r && r.status === "pending") return `<span class="chip">${t("featured_pending")}</span>`;
+                    return `<button class="btn ghost sm feat" data-id="${esc(p.id)}" data-name="${esc(p.name)}">${t("request_feature")}</button>`;
+                  })() : ""}
                   <button class="btn ghost sm del" data-id="${esc(p.id)}">${t("delete")}</button>
                 </div>
               </td>
@@ -56,6 +66,18 @@
           </tbody>
         </table>
       </div>`;
+
+    host.querySelectorAll(".feat").forEach((b) => {
+      b.onclick = async () => {
+        const note = prompt(t("request_feature_hint"));
+        if (note === null) return;
+        try {
+          await window.Store.createFeaturedRequest({ projectId: b.dataset.id, projectName: b.dataset.name, note: note.trim() });
+          UI.toast(t("request_sent"), "ok");
+          render();
+        } catch (e) { UI.toast(t("error_generic"), "err"); }
+      };
+    });
 
     host.querySelectorAll(".del").forEach((b) => {
       b.onclick = async () => {

@@ -29,6 +29,17 @@
       window.Store.getTaxonomy()
     ]);
 
+    // ads (no prices, admin managed)
+    const ads = await window.Store.listAds().catch(() => []);
+    const adHost = document.getElementById("ads-strip");
+    if (adHost) {
+      adHost.innerHTML = ads.map((a) => `<div class="ad" style="margin-bottom:16px">
+        <span class="tag">${t("ad_badge")}</span>
+        <div class="grow"><h3>${esc(a.title)}</h3>${a.body ? `<p>${esc(a.body)}</p>` : ""}</div>
+        ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${t("visit")} ↗</a>` : ""}
+      </div>`).join("");
+    }
+
     // stats
     const users = await window.Store.listUsers().catch(() => []);
     const cities = new Set(all.rows.map((p) => p.city).filter(Boolean));
