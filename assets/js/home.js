@@ -63,8 +63,7 @@
     document.getElementById("popular-grid").innerHTML = popular.rows.slice(0, 6).map(projectCard).join("")
       || `<div class="empty" style="grid-column:1/-1"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
     document.getElementById("popular-section").classList.toggle("hidden", isEmpty);
-    document.getElementById("categories").classList.toggle("hidden", isEmpty);
-    document.getElementById("city-row").parentElement.parentElement.classList.toggle("hidden", isEmpty);
+    document.getElementById("featured-section").classList.toggle("hidden", isEmpty || featured.rows.length === 0);
 
     // cities
     const cityCounts = {};
