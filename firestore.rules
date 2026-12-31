@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function myUid() { return request.auth.uid; }
+
+    function isAdmin() {
+      return signedIn() && (
+        (exists(/databases/$(database)/documents/users/$(myUid()))
+          && get(/databases/$(database)/documents/users/$(myUid())).data.role == 'admin'
+          && get(/databases/$(database)/documents/users/$(myUid())).data.status != 'suspended')
+        || (exists(/databases/$(database)/documents/settings/app)
+          && request.auth.token.email in get(/databases/$(database)/documents/settings/app).data.adminEmails)
+      );
+    }
+
+    // Projects
+    match /projects/{projectId} {
+      allow read: if resource.data.status == 'approved'
+                  || (signedIn() && resource.data.ownerId == myUid())
+                  || isAdmin();
+
+      // Only signed-in users may create; new projects always start pending
+      allow create: if signedIn()
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.ownerId == myUid()
+                    && request.resource.data.featured == false
+                    && request.resource.data.views == 0
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 90;
+
+      // Owner may edit own project, but cannot self-approve
+      allow update: if isAdmin()
+                    || (signedIn() && resource.data.ownerId == myUid()
+                        && request.resource.data.status == 'pending'
+                        && request.resource.data.featured == false
+                        && request.resource.data.ownerId == myUid());
+
+      // Public view counter: only the views field may change, by +1
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+                    && request.resource.data.views == resource.data.views + 1;
+
+      allow delete: if isAdmin() || (signedIn() && resource.data.ownerId == myUid());
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read: if isAdmin() || (signedIn() && userId == myUid());
+      allow create: if signedIn() && userId == myUid()
+                    && request.resource.data.role == 'user'
+                    && request.resource.data.status == 'active';
+      allow update: if isAdmin()
+                    || (signedIn() && userId == myUid()
+                        && request.resource.data.role == resource.data.role
+                        && request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin();
+    }
+
+    // Site settings + taxonomy: public read, admin write
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

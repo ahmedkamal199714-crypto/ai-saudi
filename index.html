@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Saudi — اكتشف ما صُنع بالذكاء الاصطناعي في السعودية</title>
+<meta name="description" content="دليل سعودي للمواقع والتطبيقات والمنصات المبنية بأدوات الذكاء الاصطناعي. تصفّح المشاريع أو أضف مشروعك مجاناً.">
+<meta property="og:title" content="AI Saudi — اكتشف ما صُنع بالذكاء الاصطناعي">
+<meta property="og:description" content="دليل سعودي للمشاريع المبنية بالذكاء الاصطناعي.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="demo-banner"></div>
+<header id="site-header" class="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-in">
+      <span class="kicker" data-i18n="hero_kicker">دليل سعودي للمشاريع المبنية بالذكاء الاصطناعي</span>
+      <h1 data-i18n="hero_title">اكتشف ما صُنع بالذكاء الاصطناعي في السعودية</h1>
+      <p class="lead" data-i18n="hero_lead"></p>
+      <form class="searchbar" id="hero-search" autocomplete="off">
+        <input id="hero-q" type="search" data-i18n-ph="search_ph" aria-label="search">
+        <button class="btn" type="submit" data-i18n="search">بحث</button>
+      </form>
+      <div class="hero-cta">
+        <a class="btn" href="submit.html" data-i18n="add_project">أضف مشروعك</a>
+        <a class="btn ghost" href="projects.html" data-i18n="browse_all">تصفّح كل المشاريع</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="stats" id="stats-strip"></div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="categories_kicker"></div>
+          <h2 data-i18n="categories"></h2>
+        </div>
+        <a href="projects.html" data-i18n="view_all"></a>
+      </div>
+      <div class="cats" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <section class="section tight" id="featured-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="featured_kicker"></div>
+          <h2 data-i18n="featured"></h2>
+        </div>
+        <a href="projects.html" data-i18n="view_all"></a>
+      </div>
+      <div class="grid-cards" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="latest_kicker"></div>
+          <h2 data-i18n="latest"></h2>
+        </div>
+        <a href="projects.html?sort=newest" data-i18n="view_all"></a>
+      </div>
+      <div class="grid-cards" id="latest-grid"></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="popular_kicker"></div>
+          <h2 data-i18n="popular"></h2>
+        </div>
+        <a href="projects.html?sort=views" data-i18n="view_all"></a>
+      </div>
+      <div class="grid-cards" id="popular-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker" data-i18n="by_city_kicker"></div>
+          <h2 data-i18n="by_city"></h2>
+        </div>
+      </div>
+      <div class="row wrap" id="city-row" style="gap:8px"></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="card-panel" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#0C6B4F,#0A5B43);border:0;color:#fff">
+        <div>
+          <h2 style="color:#fff" data-i18n="cta_title"></h2>
+          <p style="color:#D8E6E0;margin-top:6px" data-i18n="cta_lead"></p>
+        </div>
+        <a class="btn" href="submit.html" style="background:#fff;color:#0C6B4F" data-i18n="add_project"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

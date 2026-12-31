@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أضف مشروعك — AI Saudi</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="demo-banner"></div>
+<header id="site-header" class="site-header"></header>
+
+<main>
+  <section class="section tight">
+    <div class="container" style="max-width:880px">
+      <h1 id="form-title" data-i18n="submit_title"></h1>
+      <p class="muted" style="margin:6px 0 24px" data-i18n="submit_lead"></p>
+
+      <div id="auth-gate" class="card-panel hidden" style="text-align:center">
+        <p style="margin-bottom:16px" data-i18n="f_login_first"></p>
+        <a class="btn" id="gate-login" data-i18n="login"></a>
+      </div>
+
+      <form id="project-form" class="card-panel hidden" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="f_name"></label>
+            <input id="p-name" required maxlength="90">
+            <span class="err" data-i18n="f_required"></span>
+          </div>
+          <div class="field">
+            <label data-i18n="f_url"></label>
+            <input id="p-url" type="url" placeholder="https://" required>
+            <span class="err" data-i18n="f_url_bad"></span>
+          </div>
+          <div class="field span2">
+            <label data-i18n="f_tagline"></label>
+            <input id="p-tagline" maxlength="120" required>
+            <span class="err" data-i18n="f_required"></span>
+          </div>
+          <div class="field span2">
+            <label data-i18n="f_desc"></label>
+            <textarea id="p-desc" maxlength="2500" required></textarea>
+            <span class="hint" id="desc-count">0 / 2500</span>
+            <span class="err" data-i18n="f_required"></span>
+          </div>
+          <div class="field">
+            <label data-i18n="f_type"></label>
+            <select id="p-type" required></select>
+          </div>
+          <div class="field">
+            <label data-i18n="f_city"></label>
+            <select id="p-city" required></select>
+          </div>
+          <div class="field">
+            <label data-i18n="f_year"></label>
+            <select id="p-year"></select>
+          </div>
+          <div class="field">
+            <label data-i18n="f_owner"></label>
+            <input id="p-owner" required maxlength="80">
+            <span class="err" data-i18n="f_required"></span>
+          </div>
+          <div class="field">
+            <label data-i18n="f_email"></label>
+            <input id="p-email" type="email" required>
+            <span class="err" data-i18n="f_email_bad"></span>
+          </div>
+          <div class="field">
+            <label data-i18n="f_tools"></label>
+            <div class="row wrap" id="tool-chips" style="gap:6px;margin-bottom:4px"></div>
+            <input id="p-tools" list="tools-list" data-i18n-ph="f_tools_hint">
+            <datalist id="tools-list"></datalist>
+            <span class="hint" data-i18n="f_tools_hint"></span>
+          </div>
+          <div class="field span2">
+            <label data-i18n="f_logo"></label>
+            <div class="file-drop" id="logo-drop">
+              <b data-i18n="f_logo"></b>
+              <div class="tiny muted" data-i18n="logo_hint"></div>
+              <input id="p-logo" type="file" accept="image/*" class="hidden">
+            </div>
+            <div class="thumbs" id="logo-preview"></div>
+          </div>
+          <div class="field span2">
+            <label data-i18n="f_images"></label>
+            <div class="file-drop" id="img-drop">
+              <b data-i18n="f_images"></b>
+              <div class="tiny muted" data-i18n="images_hint"></div>
+              <input id="p-images" type="file" accept="image/*" multiple class="hidden">
+            </div>
+            <div class="thumbs" id="img-preview"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="f_twitter"></label>
+            <input id="p-twitter" placeholder="https://x.com/…">
+          </div>
+          <div class="field">
+            <label data-i18n="f_linkedin"></label>
+            <input id="p-linkedin" placeholder="https://linkedin.com/…">
+          </div>
+          <div class="field">
+            <label data-i18n="f_instagram"></label>
+            <input id="p-instagram" placeholder="https://instagram.com/…">
+          </div>
+          <div class="field span2">
+            <label class="check">
+              <input type="checkbox" id="p-confirm">
+              <span data-i18n="f_confirm"></span>
+            </label>
+            <span class="err" data-i18n="f_confirm_required" style="display:none" id="confirm-err"></span>
+          </div>
+        </div>
+        <div class="row" style="gap:10px;margin-top:8px">
+          <button class="btn" id="submit-btn" type="submit" data-i18n="f_submit"></button>
+          <a class="btn ghost" href="dashboard.html" data-i18n="nav_dashboard"></a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/submit.js"></script>
+</body>
+</html>
