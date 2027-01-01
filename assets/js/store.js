@@ -187,6 +187,18 @@
       await loadProfile(cred.user); notifyAuth(); return currentUser;
     },
 
+    async resetPassword(email) {
+      if (DEMO) return;
+      await initFirebase();
+      fb.auth.languageCode = window.UI ? window.UI.lang : "ar";
+      try { await fb.A.sendPasswordResetEmail(fb.auth, email); }
+      catch (e) {
+        // never reveal whether an address has an account
+        if (e && e.code === "auth/user-not-found") return;
+        throw e;
+      }
+    },
+
     async signInGoogle() {
       if (DEMO) {
         // demo: create/reuse a fake google account

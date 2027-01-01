@@ -9,7 +9,8 @@
     UI.mountFooter();
     if (window.Store.DEMO) { const b = document.getElementById("demo-banner"); b.className = "demo-banner"; b.textContent = t("demo_banner"); }
     const id = UI.qs("id");
-    project = id ? await window.Store.getProject(id) : null;
+    // a missing or unpublished project is refused by the rules: show "not found", not endless loading
+    project = id ? await window.Store.getProject(id).catch(() => null) : null;
     const mine = project && window.Store.user() && project.ownerId === window.Store.user().uid;
     if (!project || (project.status !== "approved" && !mine && !window.Store.isAdmin())) {
       document.getElementById("page").innerHTML = `<div class="container" style="padding:70px 20px">
@@ -18,6 +19,12 @@
     }
     if (project.status === "approved") window.Store.incView(project.id);
     document.title = project.name + " — AI Saudi";
+    const canon = document.createElement("link");
+    canon.rel = "canonical";
+    canon.href = window.AI_SAUDI_CONFIG.siteUrl + "project.html?id=" + encodeURIComponent(project.id);
+    document.head.appendChild(canon);
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && project.tagline) desc.content = project.tagline;
     render();
     document.addEventListener("ais:lang", render);
   }
@@ -42,13 +49,13 @@
               <div class="row wrap" style="gap:8px;margin-bottom:6px">
                 ${p.featured ? `<span class="chip">${t("featured_badge")}</span>` : ""}
                 <span class="chip green">${UI.icon(p.type, 14)} ${esc(typeLabel(p.type))}</span>
-                ${p.city ? `<span class="chip">${esc(p.city)}</span>` : ""}
+                ${p.city ? `<span class="chip">${esc(UI.cityLabel(p.city))}</span>` : ""}
                 ${p.status !== "approved" ? UI.statusChip(p.status) : ""}
               </div>
               <h1>${esc(p.name)}</h1>
               <p class="muted" style="margin-top:8px;max-width:60ch">${esc(p.tagline || "")}</p>
               <div class="row wrap" style="gap:10px;margin-top:16px">
-                <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${t("visit")} ↗</a>
+                ${/^https?:\/\//i.test(p.url || "") ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${t("visit")} ↗</a>` : ""}
                 <a class="btn ghost" href="projects.html">${t("back")}</a>
               </div>
             </div>
@@ -77,7 +84,7 @@
           <aside class="side-card">
             <div class="kv"><span>${t("owner")}</span><b>${esc(p.ownerName || "—")}</b></div>
             <div class="kv"><span>${t("type")}</span><b>${esc(typeLabel(p.type))}</b></div>
-            <div class="kv"><span>${t("city")}</span><b>${esc(p.city || "—")}</b></div>
+            <div class="kv"><span>${t("city")}</span><b>${esc(UI.cityLabel(p.city) || "—")}</b></div>
             ${p.year ? `<div class="kv"><span>${t("year")}</span><b>${esc(p.year)}</b></div>` : ""}
             <div class="kv"><span>${t("published")}</span><b>${fmtDate(p.createdAt)}</b></div>
             <div class="kv"><span>${t("views")}</span><b>${fmtNum(p.views || 0)}</b></div>

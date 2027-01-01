@@ -46,7 +46,7 @@
       taxonomy.categories.map((c) => `<option value="${esc(c.id)}" ${state.type === c.id ? "selected" : ""}>${esc(UI.lang === "ar" ? c.ar : (c.en || c.ar))}</option>`).join("");
     const cSel = document.getElementById("f-city");
     cSel.innerHTML = `<option value="">${t("city")}: ${t("all")}</option>` +
-      window.Store.CITIES.map((c) => `<option value="${esc(c)}" ${state.city === c ? "selected" : ""}>${esc(c)}</option>`).join("");
+      window.Store.CITIES.map((c) => `<option value="${esc(c)}" ${state.city === c ? "selected" : ""}>${esc(UI.cityLabel(c))}</option>`).join("");
     const toolSel = document.getElementById("f-tool");
     toolSel.innerHTML = `<option value="">${t("ai_tools")}: ${t("all")}</option>` +
       taxonomy.tools.map((x) => `<option value="${esc(x.name)}" ${state.tool.toLowerCase() === x.name.toLowerCase() ? "selected" : ""}>${esc(x.name)}</option>`).join("");
@@ -64,7 +64,7 @@
       ? `<div class="empty" style="grid-column:1/-1"><b>${t("empty_directory")}</b><span>${t("empty_directory_hint")}</span><a class="btn" href="submit.html" style="margin-top:16px">${t("add_project")}</a></div>`
       : `<div class="empty" style="grid-column:1/-1"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
     host.innerHTML = res.rows.length ? res.rows.map(projectCard).join("") : emptyHtml;
-    document.getElementById("result-count").textContent = `${fmtNum(res.total)} ${t("nav_projects")}`;
+    document.getElementById("result-count").textContent = res.total ? UI.projectCount(res.total) : "";
 
     const pages = Math.ceil(res.total / PER);
     const pager = document.getElementById("pager");

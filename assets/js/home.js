@@ -1,6 +1,7 @@
 /* Home page */
 (function () {
   const { t, esc, fmtNum, projectCard } = window.UI;
+  const STATS_FROM = 10; // show the figures once this many projects are published
 
   async function boot() {
     await window.Store.init();
@@ -44,13 +45,13 @@
     const users = await window.Store.listUsers().catch(() => []);
     const cities = new Set(all.rows.map((p) => p.city).filter(Boolean));
     const views = all.rows.reduce((s, p) => s + (p.views || 0), 0);
-    document.getElementById("stats-section").classList.toggle("hidden", all.total === 0 && users.length === 0);
+    document.getElementById("stats-section").classList.toggle("hidden", all.total < STATS_FROM);
     document.getElementById("stats-strip").innerHTML = [
-      [fmtNum(all.total), t("stat_projects")],
-      [fmtNum(users.length), t("stat_users")],
-      [fmtNum(views), t("stat_views")],
-      [fmtNum(cities.size), t("stat_cities")]
-    ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+      [all.total, t("stat_projects")],
+      [users.length, t("stat_users")], // visitors may not list users, so this is 0 for them
+      [views, t("stat_views")],
+      [cities.size, t("stat_cities")]
+    ].filter(([v]) => v > 0).map(([v, l]) => `<div class="stat"><b>${fmtNum(v)}</b><span>${esc(l)}</span></div>`).join("");
 
     // categories
     const counts = {};
@@ -59,7 +60,7 @@
       .map((c) => `<a class="cat" href="projects.html?type=${encodeURIComponent(c.id)}">
           <span class="ico" style="color:var(--green)">${UI.icon(c.id, 22)}</span>
           <b>${esc(UI.lang === "ar" ? c.ar : (c.en || c.ar))}</b>
-          ${counts[c.id] ? `<span>${fmtNum(counts[c.id])} ${t("project_word")}</span>` : ""}
+          ${counts[c.id] ? `<span>${UI.projectCount(counts[c.id])}</span>` : ""}
         </a>`).join("");
 
     const featuredGrid = document.getElementById("featured-grid");
@@ -83,7 +84,7 @@
     const cityEntries = Object.entries(cityCounts);
     document.getElementById("city-row").innerHTML = (cityEntries.length ? cityEntries : ["الرياض","جدة","الخبر","الدمام","مكة المكرمة","المدينة المنورة"].map((c) => [c, 0]))
       .sort((a, b) => b[1] - a[1]).slice(0, 14)
-      .map(([c, n]) => `<a class="chip" href="projects.html?city=${encodeURIComponent(c)}" style="padding:7px 14px;font-size:13.5px">${esc(c)}${n ? " · " + fmtNum(n) : ""}</a>`).join("");
+      .map(([c, n]) => `<a class="chip" href="projects.html?city=${encodeURIComponent(c)}" style="padding:7px 14px;font-size:13.5px">${esc(UI.cityLabel(c))}${n ? " · " + fmtNum(n) : ""}</a>`).join("");
   }
 
   document.addEventListener("DOMContentLoaded", boot);

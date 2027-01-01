@@ -1,6 +1,7 @@
 /* Shared UI: language, header, footer, cards, toasts, formatting. */
 (function () {
   const LSKEY = "ais.lang";
+  const CONTACT = (window.AI_SAUDI_CONFIG && window.AI_SAUDI_CONFIG.contactEmail) || "hello@getaisaudi.com";
   let lang = localStorage.getItem(LSKEY) || (window.AI_SAUDI_CONFIG && window.AI_SAUDI_CONFIG.defaultLang) || "ar";
 
   const t = (k) => {
@@ -19,6 +20,29 @@
     if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + "k";
     return String(n);
   };
+
+  /* "0 projects" wording: Arabic has its own plural forms. */
+  const projectCount = (n) => {
+    n = Number(n || 0);
+    if (lang !== "ar") return n === 0 ? "No projects" : n === 1 ? "1 project" : fmtNum(n) + " projects";
+    if (n === 0) return "لا توجد مشاريع";
+    if (n === 1) return "مشروع واحد";
+    if (n === 2) return "مشروعان";
+    const r = n % 100;
+    return fmtNum(n) + (n < 1000 && r >= 3 && r <= 10 ? " مشاريع" : n < 1000 && r >= 11 ? " مشروعاً" : " مشروع");
+  };
+
+  /* Cities are stored in Arabic; English is display only. */
+  const CITY_EN = {
+    "الرياض": "Riyadh", "جدة": "Jeddah", "مكة المكرمة": "Makkah", "المدينة المنورة": "Madinah",
+    "الدمام": "Dammam", "الخبر": "Khobar", "الظهران": "Dhahran", "الأحساء": "Al-Ahsa",
+    "الجبيل": "Jubail", "القطيف": "Qatif", "الطائف": "Taif", "أبها": "Abha",
+    "خميس مشيط": "Khamis Mushait", "بريدة": "Buraydah", "عنيزة": "Unaizah", "الرس": "Ar Rass",
+    "تبوك": "Tabuk", "حائل": "Hail", "جازان": "Jazan", "نجران": "Najran", "الباحة": "Al Bahah",
+    "ينبع": "Yanbu", "سكاكا": "Sakaka", "عرعر": "Arar", "الخرج": "Al Kharj", "بيشة": "Bisha",
+    "القريات": "Qurayyat", "رابغ": "Rabigh", "أخرى": "Other"
+  };
+  const cityLabel = (c) => (lang === "en" && CITY_EN[c]) || c;
 
   const fmtDate = (ts) => {
     if (!ts) return "";
@@ -177,8 +201,9 @@
             </div>
             <div>
               <h4>${t("footer_contact")}</h4>
-              <a href="mailto:hello@aisaudi.sa">hello@aisaudi.sa</a>
-              <a href="submit.html">${t("add_project")}</a>
+              <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>
+              <a href="privacy.html">${t("privacy")}</a>
+              <a href="terms.html">${t("terms")}</a>
             </div>
           </div>
           <div class="bottom">
@@ -204,7 +229,7 @@
           <div class="desc">${esc(p.tagline || p.desc || "")}</div>
           <div class="meta">
             <span class="chip green">${typeInfo(p.type).icon} ${esc(typeLabel(p.type))}</span>
-            ${p.city ? `<span class="chip">${esc(p.city)}</span>` : ""}
+            ${p.city ? `<span class="chip">${esc(cityLabel(p.city))}</span>` : ""}
           </div>
           <div class="visit">
             <span>${fmtNum(p.views || 0)} ${t("views")}</span>
@@ -220,7 +245,7 @@
 
   function debounce(fn, ms) { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; }
 
-  window.UI = { t, esc, icon, fmtNum, fmtDate, typeLabel, typeInfo, applyLang, toggleLang, applyStaticText, toast, mountHeader, mountFooter, projectCard, statusChip, qs, debounce, get lang() { return lang; } };
+  window.UI = { t, esc, icon, fmtNum, projectCount, cityLabel, fmtDate, typeLabel, typeInfo, applyLang, toggleLang, applyStaticText, toast, mountHeader, mountFooter, projectCard, statusChip, qs, debounce, get lang() { return lang; } };
 
   document.addEventListener("DOMContentLoaded", () => { applyLang(); });
 })();

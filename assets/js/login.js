@@ -31,6 +31,7 @@
       try { await window.Store.signInGoogle(); afterAuth(); }
       catch (e) { UI.toast(t("google_err"), "err"); }
     };
+    document.getElementById("forgot-btn").onclick = onForgot;
     document.addEventListener("ais:lang", () => setMode(mode));
     const u = window.Store.user();
     if (u) afterAuth();
@@ -41,10 +42,22 @@
     document.getElementById("tab-in").classList.toggle("active", m === "in");
     document.getElementById("tab-up").classList.toggle("active", m === "up");
     document.getElementById("name-field").classList.toggle("hidden", m === "in");
+    document.getElementById("forgot-row").classList.toggle("hidden", m !== "in");
     document.getElementById("a-submit").textContent = m === "in" ? t("login_btn") : t("signup_btn");
     document.getElementById("switch-hint").textContent = m === "in" ? t("no_account") : t("have_account");
     document.getElementById("switch-link").textContent = m === "in" ? t("signup") : t("login");
     document.getElementById("a-pass").autocomplete = m === "in" ? "current-password" : "new-password";
+  }
+
+  async function onForgot() {
+    const input = document.getElementById("a-email");
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { UI.toast(t("forgot_need_email"), "err"); input.focus(); return; }
+    const btn = document.getElementById("forgot-btn");
+    btn.disabled = true;
+    try { await window.Store.resetPassword(email); UI.toast(t("forgot_sent"), "ok"); }
+    catch (err) { UI.toast(t(/too-many-requests/.test(String(err && err.code)) ? "too_many" : "error_generic"), "err"); }
+    finally { btn.disabled = false; }
   }
 
   async function onSubmit(e) {
@@ -72,8 +85,9 @@
   }
 
   function afterAuth() {
-    const next = UI.qs("next") || "dashboard.html";
-    location.href = next;
+    // only pages of this site: a link must not be able to send people elsewhere or run a script
+    const next = UI.qs("next") || "";
+    location.href = /^[a-z0-9-]+\.html(\?[^#\s]*)?$/i.test(next) ? next : "dashboard.html";
   }
 
   document.addEventListener("DOMContentLoaded", boot);

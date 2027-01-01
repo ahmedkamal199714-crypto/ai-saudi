@@ -49,14 +49,21 @@
     document.getElementById("p-email").value = document.getElementById("p-email").value || (u.email || "");
 
     wire();
-    document.addEventListener("ais:lang", () => { fillSelects(); renderTools(); });
+    document.addEventListener("ais:lang", () => {
+      // rebuilding the lists must not lose what was chosen
+      const ids = ["p-type", "p-city", "p-year"];
+      const chosen = ids.map((x) => document.getElementById(x).value);
+      fillSelects();
+      ids.forEach((x, i) => { document.getElementById(x).value = chosen[i]; });
+      renderTools();
+    });
   }
 
   function fillSelects() {
     const typeSel = document.getElementById("p-type");
     typeSel.innerHTML = taxonomy.categories.map((c) => `<option value="${esc(c.id)}">${esc(UI.lang === "ar" ? c.ar : (c.en || c.ar))}</option>`).join("");
     const citySel = document.getElementById("p-city");
-    citySel.innerHTML = window.Store.CITIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    citySel.innerHTML = window.Store.CITIES.map((c) => `<option value="${esc(c)}">${esc(UI.cityLabel(c))}</option>`).join("");
     const yearSel = document.getElementById("p-year");
     const y = new Date().getFullYear();
     let opts = "";

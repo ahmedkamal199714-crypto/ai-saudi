@@ -10,7 +10,8 @@ window.AI_SAUDI_CONFIG = {
     messagingSenderId: "804312090791",
     appId: "1:804312090791:web:8806dfc1ff4431202eb382"
   },
-  siteUrl: "https://ahmedkamal199714-crypto.github.io/ai-saudi/",
+  siteUrl: "https://getaisaudi.com/",
+  contactEmail: "hello@getaisaudi.com",
   defaultLang: "ar",
   adminBootstrapEmail: "ahmedkamal199714@gmail.com"
 };
