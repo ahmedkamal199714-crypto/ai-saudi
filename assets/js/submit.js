@@ -21,6 +21,20 @@
       return;
     }
     document.getElementById("project-form").classList.remove("hidden");
+    if (!window.Store.DEMO && !u.emailVerified && !window.Store.isAdmin()) {
+      document.getElementById("project-form").classList.add("hidden");
+      document.getElementById("verify-gate").classList.remove("hidden");
+      document.getElementById("verify-resend").onclick = async () => {
+        try { await window.Store.sendVerifyEmail(); UI.toast(t("verify_sent"), "ok"); }
+        catch (e) { UI.toast(t("error_generic"), "err"); }
+      };
+      document.getElementById("verify-check").onclick = async () => {
+        const nu = await window.Store.refreshAuthUser();
+        if (nu && nu.emailVerified) { UI.toast(t("verify_done"), "ok"); setTimeout(() => location.reload(), 900); }
+        else UI.toast(t("verify_still"), "err");
+      };
+      return;
+    }
 
     taxonomy = await window.Store.getTaxonomy();
     fillSelects();

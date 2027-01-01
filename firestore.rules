@@ -5,6 +5,12 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function myUid() { return request.auth.uid; }
 
+    // A confirmed email is required before an account can publish or ask for
+    // featuring. Admins are exempt so the owner is never locked out.
+    function verified() {
+      return signedIn() && (request.auth.token.email_verified == true || isAdmin());
+    }
+
     function isAdmin() {
       return signedIn() && (
         (exists(/databases/$(database)/documents/users/$(myUid()))
@@ -22,7 +28,7 @@ service cloud.firestore {
                   || isAdmin();
 
       // Only signed-in users may create; new projects always start pending
-      allow create: if signedIn()
+      allow create: if verified()
                     && request.resource.data.status == 'pending'
                     && request.resource.data.ownerId == myUid()
                     && request.resource.data.featured == false
@@ -66,7 +72,7 @@ service cloud.firestore {
     // Featured requests: a signed-in owner asks, an admin decides (no payment)
     match /featuredRequests/{reqId} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == myUid());
-      allow create: if signedIn()
+      allow create: if verified()
                     && request.resource.data.userId == myUid()
                     && request.resource.data.status == 'pending';
       allow update, delete: if isAdmin();

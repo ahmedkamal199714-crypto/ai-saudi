@@ -94,6 +94,7 @@
     const admins = (settings && settings.adminEmails) || [];
     if (admins.map((e) => String(e).toLowerCase()).includes(String(profile.email).toLowerCase())) profile.role = "admin";
     if (CFG.adminBootstrapEmail && String(profile.email).toLowerCase() === String(CFG.adminBootstrapEmail).toLowerCase()) profile.role = "admin";
+    profile.emailVerified = !!fbUser.emailVerified;
     currentUser = profile;
   }
 
@@ -129,6 +130,28 @@
     onAuth(cb) { authSubs.push(cb); if (authReady) authReady.then(() => cb(currentUser)); },
     user() { return currentUser; },
     isAdmin() { return !!(currentUser && currentUser.role === "admin" && currentUser.status !== "suspended"); },
+
+    /* email verification: required before a new account can submit a project */
+    async sendVerifyEmail() {
+      if (DEMO) return false;
+      await initFirebase();
+      const u = fb.auth.currentUser;
+      if (!u) return false;
+      if (u.emailVerified) return true;
+      await fb.A.sendEmailVerification(u);
+      return true;
+    },
+
+    async refreshAuthUser() {
+      if (DEMO) return currentUser;
+      await initFirebase();
+      const u = fb.auth.currentUser;
+      if (!u) return null;
+      try { await u.reload(); } catch (e) {}
+      await loadProfile(fb.auth.currentUser);
+      notifyAuth();
+      return currentUser;
+    },
 
     async signInEmail(email, password) {
       if (DEMO) {

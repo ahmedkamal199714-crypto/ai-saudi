@@ -59,6 +59,7 @@
       else {
         if (pass.length < 6) { UI.toast(t("weak_pass"), "err"); btn.disabled = false; return; }
         await window.Store.signUpEmail(email, pass, name);
+        try { await window.Store.sendVerifyEmail(); UI.toast(t("verify_sent"), "ok"); } catch (e) {}
       }
       afterAuth();
     } catch (err) {
