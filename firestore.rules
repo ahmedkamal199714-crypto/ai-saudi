@@ -17,8 +17,15 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/users/$(myUid())).data.role == 'admin'
           && get(/databases/$(database)/documents/users/$(myUid())).data.status != 'suspended')
         || (exists(/databases/$(database)/documents/settings/app)
+          && request.auth.token.email_verified == true
           && request.auth.token.email in get(/databases/$(database)/documents/settings/app).data.adminEmails)
       );
+    }
+
+    // Links must be web addresses, so nobody can store a javascript: link
+    function webUrl() {
+      return request.resource.data.url is string
+             && request.resource.data.url.matches('https?://.*');
     }
 
     // Projects
@@ -33,6 +40,7 @@ service cloud.firestore {
                     && request.resource.data.ownerId == myUid()
                     && request.resource.data.featured == false
                     && request.resource.data.views == 0
+                    && webUrl()
                     && request.resource.data.name is string
                     && request.resource.data.name.size() <= 90;
 
@@ -41,6 +49,8 @@ service cloud.firestore {
                     || (signedIn() && resource.data.ownerId == myUid()
                         && request.resource.data.status == 'pending'
                         && request.resource.data.featured == false
+                        && request.resource.data.views == resource.data.views
+                        && webUrl()
                         && request.resource.data.ownerId == myUid());
 
       // Public view counter: only the views field may change, by +1

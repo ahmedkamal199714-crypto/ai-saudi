@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تسجيل الدخول — AI Saudi</title>
+<title data-i18n="title_login">تسجيل الدخول — AI Saudi</title>
+<meta name="description" content="سجّل الدخول لإضافة مشاريعك ومتابعة حالتها.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +41,7 @@
           <input id="a-pass" type="password" autocomplete="current-password" required>
         </div>
         <button class="btn block" id="a-submit" type="submit" data-i18n="login_btn"></button>
+        <div class="forgot-row" id="forgot-row"><button class="link-btn" id="forgot-btn" type="button" data-i18n="forgot"></button></div>
       </form>
 
       <div class="divider"><span data-i18n="or"></span></div>
@@ -51,6 +54,7 @@
         <span id="switch-hint"></span>
         <a href="#" id="switch-link" style="color:var(--green);font-weight:500"></a>
       </p>
+      <p class="legal-note"><span data-i18n="legal_pre"></span> <a href="terms.html" data-i18n="terms"></a> <span data-i18n="legal_and"></span> <a href="privacy.html" data-i18n="privacy"></a></p>
       <div id="demo-admin" class="hidden" style="margin-top:14px">
         <button class="btn ghost block sm" id="demo-admin-btn">دخول كمدير تجريبي</button>
       </div>
