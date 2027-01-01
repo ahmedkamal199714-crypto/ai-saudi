@@ -160,7 +160,7 @@
     [name, tagline, desc, owner].forEach((el) => { const bad = !el.value.trim(); invalid(el, bad); if (bad) ok = false; });
     const urlOk = /^https?:\/\/.+\..+/.test(url.value.trim());
     invalid(url, !urlOk); if (!urlOk) ok = false;
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    const emailOk = !email.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
     invalid(email, !emailOk); if (!emailOk) ok = false;
     const confirm = document.getElementById("p-confirm").checked;
     document.getElementById("confirm-err").style.display = confirm ? "none" : "block";
