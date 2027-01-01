@@ -79,10 +79,24 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Site settings + taxonomy: public read, admin write
-    match /settings/{docId} {
+    // Taxonomy (categories + tools): public read, admin write.
+    // This is the only settings document the public site needs.
+    match /settings/taxonomy {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // App settings hold adminEmails, so they are admin-only.
+    // isAdmin() above reads this document with get(), which is not
+    // subject to these read rules, so admin checks keep working
+    // while visitors and ordinary users cannot see the emails.
+    match /settings/app {
+      allow read, write: if isAdmin();
+    }
+
+    // Any other settings document: admin-only by default.
+    match /settings/{docId} {
+      allow read, write: if isAdmin();
     }
   }
 }
