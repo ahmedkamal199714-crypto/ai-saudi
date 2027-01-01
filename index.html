@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI Saudi","url":"https://getaisaudi.com/","inLanguage":["ar","en"]}</script>
 </head>
@@ -29,143 +29,96 @@
 
 <main>
   <section class="hero">
+    <img class="hero-art" src="assets/img/riyadh.jpg" alt="" fetchpriority="high">
     <div class="container hero-in">
-      <div class="hero-meta"><span data-i18n="hero_kicker">دليل سعودي للمشاريع المبنية بالذكاء الاصطناعي</span><span class="hero-meta-line" aria-hidden="true"></span><span data-i18n="hero_cities">الرياض — جدة — الخبر</span></div>
-      <h1 class="hero-motion" data-i18n="hero_title">اكتشف ما صُنع بالذكاء الاصطناعي في السعودية</h1>
-      <p class="lead" data-i18n="hero_lead"></p>
-      <form class="searchbar" id="hero-search" autocomplete="off">
-        <input id="hero-q" type="search" data-i18n-ph="search_ph" aria-label="search">
-        <button class="btn" type="submit" data-i18n="search">بحث</button>
-      </form>
-      <div class="hero-cta">
-        <a class="btn" href="submit.html" data-i18n="add_project">أضف مشروعك</a>
-        <a class="btn ghost" href="projects.html" data-i18n="browse_all">تصفّح كل المشاريع</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="container" id="ads-strip" style="padding-top:24px"></div>
-
-  <section class="section tight hidden" id="stats-section">
-    <div class="container">
-      <div class="stats" id="stats-strip"></div>
-    </div>
-  </section>
-
-  <section class="section" id="categories">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="categories_kicker"></div>
-          <h2 data-i18n="categories"></h2>
+      <div class="hero-copy">
+        <h1><span data-i18n="hero_t1">دليل المشاريع السعودية</span> <span class="g" data-i18n="hero_t2">المبنية بالذكاء الاصطناعي</span></h1>
+        <p data-i18n="hero_lead"></p>
+        <div class="hero-btns">
+          <a class="btn" href="projects.html" data-i18n="explore"></a>
+          <a class="btn white" href="submit.html" data-i18n="add_project"></a>
         </div>
-        <a href="projects.html" data-i18n="view_all"></a>
+        <form class="searchbar" id="hero-search" autocomplete="off">
+          <input id="hero-q" type="search" data-i18n-ph="search_ph" aria-label="search">
+          <button class="btn" type="submit" data-i18n="search">بحث</button>
+        </form>
+        <ul class="trust">
+          <li><i data-icon="palm"></i><span data-i18n="trust_1"></span></li>
+          <li><i data-icon="shield"></i><span data-i18n="trust_2"></span></li>
+          <li><i data-icon="grid"></i><span data-i18n="trust_3"></span></li>
+        </ul>
       </div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+
+  <div class="container" id="ads-strip"></div>
+
+  <section class="section types" id="categories">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="by_type"></h2></div>
       <div class="cats" id="cat-grid"></div>
     </div>
   </section>
 
-  <section class="section tight" id="featured-section">
+  <section class="section hidden" id="featured-section" style="padding-bottom:0">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="featured_kicker"></div>
-          <h2 data-i18n="featured"></h2>
-        </div>
-        <a href="projects.html" data-i18n="view_all"></a>
-      </div>
+      <div class="section-head"><h2 data-i18n="featured"></h2></div>
       <div class="grid-cards" id="featured-grid"></div>
     </div>
   </section>
 
-  <section class="section tight" id="latest-section">
+  <section class="section" id="latest-section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="latest_kicker"></div>
-          <h2 data-i18n="latest"></h2>
-        </div>
-        <a href="projects.html?sort=newest" data-i18n="view_all"></a>
+        <h2 data-i18n="latest"></h2>
+        <a href="projects.html"><span data-i18n="all_projects"></span><i class="flip" data-icon="arrow" data-size="18"></i></a>
       </div>
       <div class="grid-cards" id="latest-grid"></div>
     </div>
   </section>
-
-  <section class="section tight" id="popular-section">
+  <section class="section hidden" id="popular-section" style="padding-top:0">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="popular_kicker"></div>
-          <h2 data-i18n="popular"></h2>
-        </div>
+        <h2 data-i18n="popular"></h2>
         <a href="projects.html?sort=views" data-i18n="view_all"></a>
       </div>
       <div class="grid-cards" id="popular-grid"></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section how" id="how">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="by_city_kicker"></div>
-          <h2 data-i18n="by_city"></h2>
-        </div>
-      </div>
-      <div class="row wrap" id="city-row" style="gap:8px"></div>
-    </div>
-  </section>
-
-
-  <section class="section tight" id="how">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker" data-i18n="how_kicker"></div><h2 data-i18n="how_title"></h2></div></div>
+      <div class="section-head"><h2 data-i18n="how_title"></h2></div>
       <div class="steps">
-        <div class="step"><span class="step-no" data-i18n="step_1">١</span><h3 data-i18n="how_1_t"></h3><p data-i18n="how_1_b"></p></div>
-        <div class="step"><span class="step-no" data-i18n="step_2">٢</span><h3 data-i18n="how_2_t"></h3><p data-i18n="how_2_b"></p></div>
-        <div class="step"><span class="step-no" data-i18n="step_3">٣</span><h3 data-i18n="how_3_t"></h3><p data-i18n="how_3_b"></p></div>
+        <div class="step"><i data-icon="plus" data-size="30"></i><div><h3 data-i18n="how_1_t"></h3><p data-i18n="how_1_b"></p></div></div>
+        <div class="step"><i data-icon="shield" data-size="30"></i><div><h3 data-i18n="how_2_t"></h3><p data-i18n="how_2_b"></p></div></div>
+        <div class="step"><i data-icon="grid" data-size="30"></i><div><h3 data-i18n="how_3_t"></h3><p data-i18n="how_3_b"></p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section tight" id="why">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker" data-i18n="why_kicker"></div><h2 data-i18n="why_title"></h2></div></div>
-      <p class="why-intro" data-i18n="why_intro"></p>
-      <div class="steps why-grid">
-        <div class="step"><h3 data-i18n="why_1_t"></h3><p data-i18n="why_1_b"></p></div>
-        <div class="step"><h3 data-i18n="why_2_t"></h3><p data-i18n="why_2_b"></p></div>
-        <div class="step"><h3 data-i18n="why_4_t"></h3><p data-i18n="why_4_b"></p></div>
-        <div class="step"><h3 data-i18n="why_5_t"></h3><p data-i18n="why_5_b"></p></div>
-        <div class="step"><h3 data-i18n="why_6_t"></h3><p data-i18n="why_6_b"></p></div>
+  <section class="section">
+    <div class="container owners">
+      <div id="why">
+        <h2 data-i18n="why_title"></h2>
+        <p data-i18n="why_intro"></p>
+        <ul class="why-list">
+          <li><h3 data-i18n="why_1_t"></h3><p data-i18n="why_1_b"></p></li>
+          <li><h3 data-i18n="why_2_t"></h3><p data-i18n="why_2_b"></p></li>
+          <li><h3 data-i18n="why_4_t"></h3><p data-i18n="why_4_b"></p></li>
+          <li><h3 data-i18n="why_5_t"></h3><p data-i18n="why_5_b"></p></li>
+          <li><h3 data-i18n="why_6_t"></h3><p data-i18n="why_6_b"></p></li>
+        </ul>
       </div>
-      <div class="why-cta">
-        <p data-i18n="why_cta_text"></p>
-        <a class="btn" href="submit.html" data-i18n="why_cta_btn"></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section tight" id="faq">
-    <div class="container">
-      <div class="section-head"><div><div class="kicker" data-i18n="faq_kicker"></div><h2 data-i18n="faq_title"></h2></div></div>
-      <div class="faq">
-        <details><summary data-i18n="faq_1_q"></summary><p data-i18n="faq_1_a"></p></details>
-        <details><summary data-i18n="faq_2_q"></summary><p data-i18n="faq_2_a"></p></details>
-        <details><summary data-i18n="faq_3_q"></summary><p data-i18n="faq_3_a"></p></details>
-        <details><summary data-i18n="faq_4_q"></summary><p data-i18n="faq_4_a"></p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section tight">
-    <div class="container">
-      <div class="cta-panel">
-        <div>
-          <h2 data-i18n="cta_title"></h2>
-          <p data-i18n="cta_lead"></p>
+      <div id="faq">
+        <h2 data-i18n="faq_title"></h2>
+        <div class="faq" style="margin-top:20px">
+          <details open><summary data-i18n="faq_1_q"></summary><p data-i18n="faq_1_a"></p></details>
+          <details><summary data-i18n="faq_2_q"></summary><p data-i18n="faq_2_a"></p></details>
+          <details><summary data-i18n="faq_3_q"></summary><p data-i18n="faq_3_a"></p></details>
+          <details><summary data-i18n="faq_4_q"></summary><p data-i18n="faq_4_a"></p></details>
         </div>
-        <a class="btn light" href="submit.html" data-i18n="add_project"></a>
       </div>
     </div>
   </section>
@@ -176,6 +129,7 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/art.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/home.js"></script>
 </body>

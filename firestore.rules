@@ -60,6 +60,22 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && resource.data.ownerId == myUid());
     }
 
+    // Owner emails, kept out of the public project documents.
+    // Only the owner and admins can read them.
+    match /projectContacts/{projectId} {
+      allow read: if isAdmin()
+                  || (signedIn() && resource != null && resource.data.ownerId == myUid());
+      allow create, update: if isAdmin()
+                  || (verified()
+                      && request.resource.data.keys().hasOnly(['ownerId', 'email'])
+                      && request.resource.data.ownerId == myUid()
+                      && request.resource.data.email is string
+                      && request.resource.data.email.size() <= 254
+                      && getAfter(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == myUid());
+      allow delete: if isAdmin()
+                  || (signedIn() && (resource == null || resource.data.ownerId == myUid()));
+    }
+
     // Users
     match /users/{userId} {
       allow read: if isAdmin() || (signedIn() && userId == myUid());
