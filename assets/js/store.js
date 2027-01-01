@@ -148,6 +148,8 @@
       const u = fb.auth.currentUser;
       if (!u) return null;
       try { await u.reload(); } catch (e) {}
+      // force a fresh ID token so the new email_verified claim reaches Firestore
+      try { await fb.auth.currentUser.getIdToken(true); } catch (e) {}
       await loadProfile(fb.auth.currentUser);
       notifyAuth();
       return currentUser;
