@@ -93,6 +93,18 @@
 
   /* --------------------------------------------------------------- icons */
   const ICON_PATHS = {
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/>',
+    pin: '<path d="M12 21.5c4.7-4.8 7-8.500 7-11.500a7 7 0 0 0-14 0c0 3 2.300 6.700 7 11.500z"/><circle cx="12" cy="10" r="2.500"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/>',
+    shield: '<path d="M12 2.800l7.500 2.700v6c0 4.700-3 8-7.500 9.700-4.500-1.700-7.500-5-7.500-9.700v-6z"/><path d="M8.800 12l2.300 2.300 4.200-4.600"/>',
+    plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    palm: '<path d="M11 21c.200-4.500.400-8 1-11.500"/><path d="M12 9.500C10 5.500 6.500 4.500 3.500 7c3.500-.500 6 .300 8.500 2.500z"/><path d="M12 9.500c2-4 5.500-5 8.500-2.500-3.500-.500-6 .300-8.500 2.500z"/><path d="M12 9.500c-4-.800-6.500 1.200-7 4.700 2-2.700 4-4 7-4.700z"/><path d="M12 9.500c4-.800 6.500 1.200 7 4.700-2-2.700-4-4-7-4.700z"/><path d="M7.500 21h8"/>',
+    arrow: '<path d="M20 12H4M10 6l-6 6 6 6"/>',
+    search: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.800-4 3.700-6 7.500-6s6.700 2 7.500 6"/>',
+    down: '<path d="M6 9.500l6 6 6-6"/>',
+    check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
     website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18z"/>',
     store: '<path d="M3 9l1.6-5h14.8L21 9"/><path d="M4.5 9v10.5h15V9"/><path d="M9.5 19.5V14h5v5.5"/>',
     mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
@@ -110,17 +122,23 @@
   }
 
   /* --------------------------------------------------------------- header */
+  let cats = null;   // the admin can add categories, so the menu follows the stored list
   function headerHtml(active) {
+    cats = cats || window.Store.TYPES;
     const u = window.Store.user();
     const admin = window.Store.isAdmin();
     const nav = [
       ["index.html", "nav_home", "home"],
       ["projects.html", "nav_projects", "projects"],
-      ["projects.html#categories", "nav_categories", "categories"],
+      ["#types", "nav_categories", "categories"],
+      ["#cities", "nav_cities", "cities"],
+      ["index.html#why", "nav_about", "about"],
       ["submit.html", "nav_add", "add"]
     ];
-    const navHtml = nav.map(([href, key, id]) =>
-      `<a href="${href}" class="${active === id ? "active" : ""}">${t(key)}</a>`).join("");
+    const drop = { "#types": () => cats.map((c) => ["type", c.id, lang === "ar" ? c.ar : (c.en || c.ar)]), "#cities": () => window.Store.CITIES.map((c) => ["city", c, cityLabel(c)]) };
+    const navHtml = nav.map(([href, key, id]) => drop[href]
+      ? `<details><summary>${t(key)}${icon("down", 16)}</summary><div class="dd${id === "cities" ? " two" : ""}">${drop[href]().map(([k, v, name]) => `<a href="projects.html?${k}=${encodeURIComponent(v)}">${esc(name)}</a>`).join("")}</div></details>`
+      : `<a href="${href}" class="${active === id ? "active" : ""}${id === "add" ? " only-m" : ""}">${t(key)}</a>`).join("");
 
     const userArea = u
       ? `<div class="menu">
@@ -134,20 +152,21 @@
              <button id="logout-btn">${t("logout")}</button>
            </div>
          </div>`
-      : `<a class="btn ghost sm" href="login.html">${t("login")}</a>
+      : `<a class="btn ghost sm" href="login.html">${icon("user", 20)}${t("login")}</a>
          <a class="btn sm" href="submit.html">${t("add_project")}</a>`;
 
     return `
       <div class="container header-in">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="AI Saudi">
-          <span>${t("brand")}<span class="brand-sub">${t("brandSub")}</span></span>
+          <img src="assets/img/logo.svg" alt="">
+          <span>${t("brand")}<small>${t("tagline")}</small></span>
         </a>
         <nav class="nav" id="main-nav">${navHtml}</nav>
+        <form class="head-search" action="projects.html" role="search"><button aria-label="${t("search")}">${icon("search", 20)}</button><input name="q" type="search" placeholder="${t("search_ph")}" aria-label="${t("search_ph")}"></form>
         <div class="header-actions">
           <button class="lang-btn" data-lang-btn onclick="UI.toggleLang()">${lang === "ar" ? "EN" : "العربية"}</button>
           ${userArea}
-          <button class="mobile-toggle" id="mobile-toggle" aria-label="menu">☰</button>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" d="M2 6h20M2 12h20M2 18h20"/></svg></button>
         </div>
       </div>`;
   }
@@ -166,6 +185,9 @@
       document.addEventListener("click", () => { const m = document.getElementById("user-menu"); if (m) m.classList.add("hidden"); }, { once: true });
     };
     render();
+    window.Store.getTaxonomy().then((x) => { if (x.categories.length) { cats = x.categories; render(); } }).catch(() => {});
+    document.addEventListener("click", (e) => { host.querySelectorAll("details[open]").forEach((m) => { if (!m.contains(e.target)) m.open = false; }); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") host.querySelectorAll("details[open]").forEach((m) => { m.open = false; }); });
     document.addEventListener("ais:lang", render);
     window.Store.onAuth(render);
   }
@@ -176,18 +198,20 @@
     if (!host) return;
     const render = () => {
       host.className = "site-footer";
+      const cta = !document.getElementById("project-form") && !document.getElementById("auth-form");
       host.innerHTML = `
-        <div class="container">
+        ${cta ? `<div class="container foot-cta"><div class="cta-box">
+          <div><h2>${t("cta_title")}</h2><p>${t("cta_lead")}</p></div>
+          <a class="btn white" href="submit.html">${icon("plus", 20)}${t("add_project")}</a>
+        </div></div>` : ""}
+        <div class="foot-base"><div class="container">
           <div class="cols">
             <div>
-              <div class="brand" style="color:#fff;margin-bottom:10px">
-                <img src="assets/img/logo.svg" alt=""> <span>${t("brand")}</span>
-              </div>
-              <p class="small" style="color:#A9B8B2;max-width:34ch">${t("footer_about")}</p>
+              <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""> <span>${t("brand")}</span></a>
+              <p>${t("footer_about")}</p>
             </div>
             <div>
               <h4>${t("footer_links")}</h4>
-              <a href="index.html">${t("nav_home")}</a>
               <a href="projects.html">${t("nav_projects")}</a>
               <a href="submit.html">${t("nav_add")}</a>
               <a href="login.html">${t("login")}</a>
@@ -206,46 +230,44 @@
               <a href="terms.html">${t("terms")}</a>
             </div>
           </div>
-          <div class="bottom">
-            <span>© ${new Date().getFullYear()} ${t("brand")} — ${t("rights")}</span>
-            <span>${t("brandSub")}</span>
-          </div>
-        </div>`;
+          <div class="bottom">© ${new Date().getFullYear()} ${t("brand")}${lang === "ar" ? "، " : ", "}${t("rights")}</div>
+        </div></div>`;
+      // the wall's top edge sits above the footer, on the page background
+      if (cta && !host.previousElementSibling.classList.contains("footer-wall")) host.insertAdjacentHTML("beforebegin", '<div class="footer-wall"></div>');
     };
     render();
     document.addEventListener("ais:lang", render);
   }
 
   /* ---------------------------------------------------------------- cards */
-  function projectCard(p) {
-    const logo = p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">`
-      : `<span class="fallback">${esc((p.name || "?").slice(0, 1))}</span>`;
+  /* picture of a project: its first image, else its name (and logo) on a colour of its own */
+  const COVERS = ["#14263D", "#0B6B60", "#2E2160", "#00573C", "#5B2A3C", "#3D4A1F"];
+  const coverOf = (s) => COVERS[[...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % COVERS.length];
+  function thumb(p) {
+    const img = p.images && p.images[0];
+    if (img) return `<div class="thumb"><img class="shot" src="${esc(img)}" alt="" loading="lazy"></div>`;
+    return `<div class="thumb"><div class="cover" style="background:${coverOf(p.id || p.name)}">${p.logo ? `<img src="${esc(p.logo)}" alt="" loading="lazy">` : ""}<span aria-hidden="true">${esc(p.name)}</span></div></div>`;
+  }
+
+  function projectCard(p, lead) {
     return `
-      <a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}">
+      <a class="pcard${lead === true ? " lead" : ""}" href="project.html?id=${encodeURIComponent(p.id)}">
         ${p.featured ? `<span class="badge-featured">${t("featured_badge")}</span>` : ""}
-        <div class="thumb">${logo}</div>
-        <div class="body">
-          <h3>${esc(p.name)}</h3>
+        ${thumb(p)}
+        <div class="pbody">
+          <div class="ptop"><h3>${esc(p.name)}</h3>${p.status === "approved" ? `<span class="ok">${icon("check", 14)}${t("reviewed")}</span>` : ""}</div>
           <div class="desc">${esc(p.tagline || p.desc || "")}</div>
-          <div class="meta">
-            <span class="chip green">${typeInfo(p.type).icon} ${esc(typeLabel(p.type))}</span>
-            ${p.city ? `<span class="chip">${esc(cityLabel(p.city))}</span>` : ""}
-          </div>
-          <div class="visit">
-            <span>${fmtNum(p.views || 0)} ${t("views")}</span>
-            <span>${fmtDate(p.createdAt)}</span>
-          </div>
+          <div class="meta"><span class="kind">${esc(typeLabel(p.type))}</span>${p.city ? `<span class="where">${icon("pin", 16)}${esc(cityLabel(p.city))}</span>` : ""}<span class="go flip">${icon("arrow", 18)}</span></div>
         </div>
       </a>`;
   }
-
   function statusChip(s) { const m = statusMeta(s); return `<span class="${m.cls}">${t(m.key)}</span>`; }
 
   function qs(name) { return new URLSearchParams(location.search).get(name); }
 
   function debounce(fn, ms) { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; }
 
-  window.UI = { t, esc, icon, fmtNum, projectCount, cityLabel, fmtDate, typeLabel, typeInfo, applyLang, toggleLang, applyStaticText, toast, mountHeader, mountFooter, projectCard, statusChip, qs, debounce, get lang() { return lang; } };
+  window.UI = { t, esc, icon, fmtNum, projectCount, cityLabel, fmtDate, typeLabel, typeInfo, applyLang, toggleLang, applyStaticText, toast, mountHeader, mountFooter, thumb, projectCard, statusChip, qs, debounce, get lang() { return lang; } };
 
   document.addEventListener("DOMContentLoaded", () => { applyLang(); });
 })();

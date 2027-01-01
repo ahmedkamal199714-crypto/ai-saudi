@@ -63,7 +63,7 @@
     const emptyHtml = res.total === 0 && !filtered
       ? `<div class="empty" style="grid-column:1/-1"><b>${t("empty_directory")}</b><span>${t("empty_directory_hint")}</span><a class="btn" href="submit.html" style="margin-top:16px">${t("add_project")}</a></div>`
       : `<div class="empty" style="grid-column:1/-1"><b>${t("no_projects")}</b><span>${t("no_projects_hint")}</span></div>`;
-    host.innerHTML = res.rows.length ? res.rows.map(projectCard).join("") : emptyHtml;
+    host.innerHTML = res.rows.length ? res.rows.map((p) => projectCard(p)).join("") : emptyHtml;
     document.getElementById("result-count").textContent = res.total ? UI.projectCount(res.total) : "";
 
     const pages = Math.ceil(res.total / PER);

@@ -38,8 +38,8 @@
             <tr>
               <td>
                 <div class="row" style="gap:10px">
-                  <div style="width:38px;height:38px;border-radius:8px;overflow:hidden;background:var(--green-soft);display:grid;place-items:center;flex:none">
-                    ${p.logo ? `<img src="${esc(p.logo)}" style="width:100%;height:100%;object-fit:cover">` : `<span style="color:var(--green);opacity:.6">${esc((p.name || "?").slice(0, 1))}</span>`}
+                  <div style="width:48px;height:48px;border-radius:4px;overflow:hidden;background:var(--green-soft);display:grid;place-items:center;flex:none">
+                    ${p.logo ? `<img src="${esc(p.logo)}" style="width:100%;height:100%;object-fit:cover">` : `${Art.tile(p.id)}`}
                   </div>
                   <div>
                     <a href="project.html?id=${encodeURIComponent(p.id)}" style="font-weight:500">${esc(p.name)}</a>

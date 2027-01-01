@@ -43,10 +43,14 @@
     if (id) {
       editing = await window.Store.getProject(id);
       if (!editing || (editing.ownerId !== u.uid && !window.Store.isAdmin())) { editing = null; UI.toast(t("error_generic"), "err"); }
-      else fillForm(editing);
+      else {
+        editing.ownerEmail = (await window.Store.getContactEmail(id)) || editing.ownerEmail || "";
+        fillForm(editing);
+      }
     }
     document.getElementById("p-owner").value = document.getElementById("p-owner").value || (u.displayName || "");
-    document.getElementById("p-email").value = document.getElementById("p-email").value || (u.email || "");
+    // an admin editing someone else's project must not put their own email on it
+    if (!editing || editing.ownerId === u.uid) document.getElementById("p-email").value = document.getElementById("p-email").value || (u.email || "");
 
     wire();
     document.addEventListener("ais:lang", () => {

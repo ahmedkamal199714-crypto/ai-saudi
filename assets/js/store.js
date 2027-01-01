@@ -301,14 +301,26 @@
       }
       await initFirebase();
       const { F, db } = fb;
-      if (id) {
-        await F.updateDoc(F.doc(db, "projects", id), Object.assign({}, data, { updatedAt: now() }));
-        return Object.assign({ id }, data);
-      }
-      const ref = F.doc(F.collection(db, "projects"));
-      const row = Object.assign({}, data, { views: 0, featured: false, status: "pending", createdAt: now(), updatedAt: now() });
-      await F.setDoc(ref, row);
-      return Object.assign({ id: ref.id }, row);
+      // Published projects are readable by everyone, so the owner's email is kept
+      // apart in projectContacts, which only the owner and admins can read.
+      const pub = Object.assign({}, data);
+      delete pub.ownerEmail;
+      const ref = id ? F.doc(db, "projects", id) : F.doc(F.collection(db, "projects"));
+      const batch = F.writeBatch(db);
+      if (id) batch.update(ref, Object.assign({}, pub, { ownerEmail: F.deleteField(), updatedAt: now() }));
+      else batch.set(ref, Object.assign({}, pub, { views: 0, featured: false, status: "pending", createdAt: now(), updatedAt: now() }));
+      batch.set(F.doc(db, "projectContacts", ref.id), { ownerId: data.ownerId, email: data.ownerEmail || "" });
+      await batch.commit();
+      return Object.assign({ id: ref.id }, pub);
+    },
+
+    async getContactEmail(id) {
+      if (DEMO) return "";
+      await initFirebase();
+      try {
+        const s = await fb.F.getDoc(fb.F.doc(fb.db, "projectContacts", id));
+        return s.exists() ? s.data().email || "" : "";
+      } catch (e) { return ""; } // no contact saved yet
     },
 
     async adminUpdateProject(id, patch) {
@@ -327,7 +339,10 @@
     async deleteProject(id) {
       if (DEMO) { const db = demoDb(); db.projects = db.projects.filter((p) => p.id !== id); demoSave(db); return; }
       await initFirebase();
-      await fb.F.deleteDoc(fb.F.doc(fb.db, "projects", id));
+      const batch = fb.F.writeBatch(fb.db);
+      batch.delete(fb.F.doc(fb.db, "projects", id));
+      batch.delete(fb.F.doc(fb.db, "projectContacts", id));
+      await batch.commit();
     },
 
     async incView(id) {

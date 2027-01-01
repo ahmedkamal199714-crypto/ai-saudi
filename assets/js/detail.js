@@ -41,44 +41,36 @@
     const similar = (await window.Store.listProjects({ status: "approved", type: p.type })).rows.filter((x) => x.id !== p.id).slice(0, 3);
 
     document.getElementById("page").innerHTML = `
-      <section class="detail-head">
-        <div class="container">
-          <div class="detail-hero">
-            <div class="detail-logo">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span style="font-size:34px;color:var(--green);opacity:.55">${esc((p.name || "?").slice(0, 1))}</span>`}</div>
-            <div class="grow">
-              <div class="row wrap" style="gap:8px;margin-bottom:6px">
-                ${p.featured ? `<span class="chip">${t("featured_badge")}</span>` : ""}
-                <span class="chip green">${UI.icon(p.type, 14)} ${esc(typeLabel(p.type))}</span>
-                ${p.city ? `<span class="chip">${esc(UI.cityLabel(p.city))}</span>` : ""}
-                ${p.status !== "approved" ? UI.statusChip(p.status) : ""}
-              </div>
-              <h1>${esc(p.name)}</h1>
-              <p class="muted" style="margin-top:8px;max-width:60ch">${esc(p.tagline || "")}</p>
-              <div class="row wrap" style="gap:10px;margin-top:16px">
-                ${/^https?:\/\//i.test(p.url || "") ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${t("visit")} ↗</a>` : ""}
-                <a class="btn ghost" href="projects.html">${t("back")}</a>
-              </div>
+      <div class="container">
+        <div class="detail-hero">
+          ${UI.thumb(p)}
+          <div>
+            ${p.featured || p.status !== "approved" ? `<div class="row wrap" style="margin-bottom:8px">${p.featured ? `<span class="chip green">${t("featured_badge")}</span>` : ""}${p.status !== "approved" ? UI.statusChip(p.status) : ""}</div>` : ""}
+            <h1>${esc(p.name)}</h1>
+            <p class="tagline">${esc(p.tagline || "")}</p>
+            <div class="row wrap">
+              ${/^https?:\/\//i.test(p.url || "") ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${t("visit")}</a>` : ""}
+              <a class="btn ghost" href="projects.html">${t("back")}</a>
             </div>
           </div>
         </div>
-      </section>
-
+      </div>
       <div class="container">
         <div class="detail-body">
-          <div class="stack" style="gap:26px">
+          <div class="stack" style="gap:36px">
             <div>
-              <h2 style="margin-bottom:12px">${t("about_project")}</h2>
+              <h2>${t("about_project")}</h2>
               <div class="prose">${esc(p.desc || "")}</div>
             </div>
             ${(p.images && p.images.length) ? `<div>
-              <h2 style="margin-bottom:12px">${t("f_images")}</h2>
+              <h2>${t("f_images")}</h2>
               <div class="gallery">${p.images.map((src) => `<img src="${esc(src)}" alt="">`).join("")}</div>
             </div>` : ""}
             ${(p.services && String(p.services).trim()) ? `<div>
-              <h2 style="margin-bottom:12px">${t("services")}</h2>
+              <h2>${t("services")}</h2>
               <ul class="services">${String(p.services).split(/\n+/).map((s) => s.trim()).filter(Boolean).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
             </div>` : ""}
-            ${links ? `<div><h2 style="margin-bottom:12px">${t("social")}</h2><div class="row wrap" style="gap:8px">${links}</div></div>` : ""}
+            ${links ? `<div><h2>${t("social")}</h2><div class="row wrap" style="gap:8px">${links}</div></div>` : ""}
           </div>
 
           <aside class="side-card">
@@ -99,7 +91,7 @@
       ${similar.length ? `<section class="section tight">
         <div class="container">
           <div class="section-head"><h2>${t("similar")}</h2></div>
-          <div class="grid-cards">${similar.map(projectCard).join("")}</div>
+          <div class="grid-cards">${similar.map((x) => projectCard(x)).join("")}</div>
         </div>
       </section>` : ""}`;
   }
