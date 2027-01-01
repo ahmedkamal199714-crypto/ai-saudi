@@ -420,3 +420,20 @@ th{background:var(--green-soft);color:var(--deep)}
   .nav.open{top:76px;background:var(--bg);border-bottom:1px solid var(--ink)}
   .nav.open a{border-bottom:1px solid var(--line)}
 }
+
+/* fill the page: tighter spacing, steps, why, faq */
+.section{padding:36px 0}
+.section.tight{padding:24px 0}
+.hero-in{padding:44px 0 36px}
+.empty{padding:36px 24px}
+.site-footer{margin-top:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.step{border-top:2px solid var(--ink);padding:16px 0 8px}
+.step-no{display:block;font-size:28px;font-weight:700;color:var(--green);line-height:1;margin-bottom:10px}
+.step h3{font-weight:700;margin-bottom:6px}
+.step p{color:var(--ink-2)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 4px}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.faq p{color:var(--ink-2);margin-top:8px;max-width:72ch}
+@media (max-width:720px){.steps{grid-template-columns:1fr}.section{padding:28px 0}}

@@ -44,6 +44,7 @@
     const users = await window.Store.listUsers().catch(() => []);
     const cities = new Set(all.rows.map((p) => p.city).filter(Boolean));
     const views = all.rows.reduce((s, p) => s + (p.views || 0), 0);
+    document.getElementById("stats-section").classList.toggle("hidden", all.total === 0 && users.length === 0);
     document.getElementById("stats-strip").innerHTML = [
       [fmtNum(all.total), t("stat_projects")],
       [fmtNum(users.length), t("stat_users")],
@@ -58,7 +59,7 @@
       .map((c) => `<a class="cat" href="projects.html?type=${encodeURIComponent(c.id)}">
           <span class="ico" style="color:var(--green)">${UI.icon(c.id, 22)}</span>
           <b>${esc(UI.lang === "ar" ? c.ar : (c.en || c.ar))}</b>
-          <span>${fmtNum(counts[c.id] || 0)} ${t("project_word")}</span>
+          ${counts[c.id] ? `<span>${fmtNum(counts[c.id])} ${t("project_word")}</span>` : ""}
         </a>`).join("");
 
     const featuredGrid = document.getElementById("featured-grid");
@@ -79,9 +80,10 @@
     // cities
     const cityCounts = {};
     all.rows.forEach((p) => { if (p.city) cityCounts[p.city] = (cityCounts[p.city] || 0) + 1; });
-    document.getElementById("city-row").innerHTML = Object.entries(cityCounts)
+    const cityEntries = Object.entries(cityCounts);
+    document.getElementById("city-row").innerHTML = (cityEntries.length ? cityEntries : ["الرياض","جدة","الخبر","الدمام","مكة المكرمة","المدينة المنورة"].map((c) => [c, 0]))
       .sort((a, b) => b[1] - a[1]).slice(0, 14)
-      .map(([c, n]) => `<a class="chip" href="projects.html?city=${encodeURIComponent(c)}" style="padding:7px 14px;font-size:13.5px">${esc(c)} · ${fmtNum(n)}</a>`).join("");
+      .map(([c, n]) => `<a class="chip" href="projects.html?city=${encodeURIComponent(c)}" style="padding:7px 14px;font-size:13.5px">${esc(c)}${n ? " · " + fmtNum(n) : ""}</a>`).join("");
   }
 
   document.addEventListener("DOMContentLoaded", boot);
