@@ -17,7 +17,17 @@
         <div class="empty"><b>${t("not_found")}</b><a class="btn ghost" href="projects.html" style="margin-top:14px">${t("browse_all")}</a></div></div>`;
       return;
     }
-    if (project.status === "approved") window.Store.incView(project.id);
+    // count a view once per device per day; never count the owner or an admin
+    if (project.status === "approved" && !mine && !window.Store.isAdmin()) {
+      try {
+        const key = "ais:viewed:" + project.id;
+        const today = new Date().toISOString().slice(0, 10);
+        if (localStorage.getItem(key) !== today) {
+          localStorage.setItem(key, today);
+          window.Store.incView(project.id);
+        }
+      } catch (e) { /* private mode: skip counting rather than count every load */ }
+    }
     document.title = project.name + " — AI Saudi";
     const canon = document.createElement("link");
     canon.rel = "canonical";
